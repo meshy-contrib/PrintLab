@@ -15,6 +15,8 @@ PrintLab 发布包保留原创工作台、流程、适配接口与项目模板�
 | [bambu-printer-mcp](https://github.com/DMontgomery40/bambu-printer-mcp) | 独立离线切片检查；历史原生发送研究来源 | 安装脚本从 npm 独立下载固定 1.1.33，通过公开 MCP inspect_print_file 调用，不提供打印机凭据，不导入上游内部模块。历史原生发送仍不可用。 |
 | [Hunyuan3D-Swift](https://github.com/ZimengXiong/Hunyuan3D-Swift) / [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | 可选图生外形候选 | 代码和模型权重分别从原作者取得并检查许可。`image3d` 保留本地适配源码，需要自行准备对应隔离环境和来源清单。 |
 
+Use `image3d generate --provider meshy` for optional Meshy v2 image-to-3D without local MLX weights. Set your own `MESHY_API_KEY` in the environment and check it with `image3d doctor --provider meshy`. The selected image (cropped if requested) is sent to [Meshy](https://docs.meshy.ai/api/v2/image-to-3d) and uses API credits. Blender is still required for local geometry previews. The default provider stays local.
+
 ## 许可归属
 
 核对过的上游许可包括 [Text-to-CAD 的 MIT](https://github.com/earthtojake/text-to-cad/blob/main/LICENSE)、[Bambuddy 的 AGPL-3.0](https://github.com/maziggy/bambuddy/blob/main/LICENSE) 和 bambu-printer-mcp 的 GPL-2.0。使用者应以自己下载版本的 LICENSE 为准。上游的许可与署名继续适用，PrintLab 的非商用许可只覆盖 PrintLab 原创部分。

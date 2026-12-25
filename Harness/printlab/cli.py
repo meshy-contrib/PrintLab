@@ -127,14 +127,17 @@ def parser():
     design.add_argument("--stage", choices=["input", "views", "release"], default="views")
     design.add_argument("--reference", help="Project-relative image for the input-stage check")
     design.add_argument("--revision", help="vNNN for the release-stage check")
-    image3d = sub.add_parser("image3d", help="Local image-to-shape candidates; never slices or prints")
+    image3d = sub.add_parser("image3d", help="Image-to-shape candidates; never slices or prints")
     image_commands = image3d.add_subparsers(dest="image3d_command", required=True)
     image_doctor = image_commands.add_parser("doctor")
+    image_doctor.add_argument("--provider", choices=("local", "meshy"), default="local")
     image_doctor.add_argument("--verify-weights", action="store_true")
     image_inspect = image_commands.add_parser("inspect")
     image_inspect.add_argument("project")
     image_inspect.add_argument("--candidate", required=True)
     image_generate = image_commands.add_parser("generate")
+    image_generate.add_argument("--provider", choices=("local", "meshy"), default="local")
+    image_generate.add_argument("--model", default="latest", help="Meshy model (only used with --provider meshy)")
     image_generate.add_argument("project")
     image_generate.add_argument("--reference", required=True, help="Project-relative single-object image")
     image_generate.add_argument("--candidate", required=True, help="New independent candidate ID")
@@ -389,12 +392,12 @@ def main(argv=None):
         elif a.command == "image3d":
             from . import image3d
             if a.image3d_command == "doctor":
-                result = image3d.doctor(a.verify_weights)
+                result = image3d.doctor(a.verify_weights, provider=a.provider)
             elif a.image3d_command == "inspect":
                 result = image3d.inspect(a.project, a.candidate)
             else:
                 result = image3d.generate(a.project, a.reference, a.candidate, a.crop, a.height_mm,
-                                          a.steps, a.resolution, a.seed, a.quantize)
+                                          a.steps, a.resolution, a.seed, a.quantize, provider=a.provider, model=a.model)
         elif a.command == "new":
             result = core.new_project(a.name, a.kind, a.brief, a.summary)
         elif a.command == "ingest-model":
